@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>WanZiyu Blog</title>
+    <link>https://github.com/wzy526968</link>
+    <description>软件工程、算法与高数学习沉淀。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>二分查找的边界模型</title>
+      <link>https://github.com/wzy526968</link>
+      <description>用循环不变量解释二分查找，避免边界错误。</description>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

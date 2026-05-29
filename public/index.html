@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WanZiyu 的软件工程、算法与高数学习博客。">
+    <meta name="theme-color" content="#f5f5f7">
+    <title>WanZiyu | Engineering, Algorithms, Math</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="alternate" type="application/rss+xml" title="WanZiyu Blog RSS" href="/rss.xml">
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+        },
+        svg: { fontCache: "global" }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="WanZiyu 首页">
+          <span class="brand-mark">WZ</span>
+          <span>WanZiyu</span>
+        </a>
+        <div class="nav-links">
+          <a href="#articles">文章</a>
+          <a href="#projects">项目</a>
+          <a href="#archive">归档</a>
+          <a href="#about">关于</a>
+          <a href="#comments">评论</a>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换深色模式">
+          <span class="sun" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">Software Engineering · Algorithms · Calculus</p>
+          <h1>WanZiyu</h1>
+          <p class="hero-lede">
+            一个面向长期成长的技术博客：记录工程实践、算法复盘、高数笔记与开源项目。
+            页面强调快速加载、清晰排版、代码可读性和知识检索能力。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/wzy526968" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="button secondary" href="/rss.xml">RSS</a>
+          </div>
+        </div>
+        <div class="profile-panel" aria-label="个人概览">
+          <div class="avatar-wrap">
+            <img class="avatar" data-avatar src="https://github.com/wzy526968.png" alt="WanZiyu GitHub 头像">
+            <span class="avatar-fallback" aria-hidden="true">WZ</span>
+          </div>
+          <div>
+            <p class="panel-kicker">Blog System</p>
+            <h2>工程化知识库</h2>
+            <p>静态页面优先，评论 API 可插拔，适合部署到 Vercel、Netlify 或自有服务器。</p>
+          </div>
+          <dl class="metrics">
+            <div>
+              <dt>Core</dt>
+              <dd>HTML/CSS/JS</dd>
+            </div>
+            <div>
+              <dt>API</dt>
+              <dd>Express + MySQL</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>算法 / 高数 / 工程</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="articles">
+        <div class="section-heading">
+          <p class="eyebrow">Featured Note</p>
+          <h2>从复杂度到积分：把抽象变成可复盘的笔记</h2>
+          <p>下面是一篇示例长文，展示目录、公式、代码块、复制按钮与响应式阅读体验。</p>
+        </div>
+
+        <div class="reading-layout">
+          <article class="article" data-toc-source>
+            <p class="article-meta">算法笔记 · 8 min read · Updated 2026-05-21</p>
+            <h3 id="why-notes-matter">为什么要写工程化笔记</h3>
+            <p>
+              好的技术博客不是资料堆叠，而是把思考路径保存下来。算法题解需要说明边界，
+              工程复盘需要说明取舍，高数笔记需要说明定义如何落到例题上。
+            </p>
+
+            <h3 id="math-rendering">数学公式渲染</h3>
+            <p>
+              对高数内容，公式必须是可缩放、可复制、清晰的文本。比如定积分可以直接写成
+              $\int_a^b f(x)\,dx$，极限也可以写成 $\lim_{x\to 0}\frac{\sin x}{x}=1$。
+            </p>
+            <div class="math-block">
+              $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad
+              T(n)=O(n\log n)$$
+            </div>
+
+            <h3 id="code-block">代码块标准</h3>
+            <p>
+              代码块支持语言标注、行号、复制按钮与横向滚动。移动端阅读时不会挤压正文布局。
+            </p>
+            <pre class="code-block" data-language="C++"><code>int binarySearch(const vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0;
+    int right = static_cast&lt;int&gt;(nums.size()) - 1;
+
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] &lt; target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    return -1;
+}</code></pre>
+
+            <h3 id="engineering-checklist">工程检查清单</h3>
+            <p>
+              每篇文章都应该能回答三个问题：问题是什么、约束是什么、为什么这个方案值得采用。
+              这会让博客更像个人知识库，而不是一次性的学习截图。
+            </p>
+          </article>
+
+          <aside class="toc-panel" aria-label="文章目录">
+            <p>目录</p>
+            <nav id="toc"></nav>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="archive">
+        <div class="section-heading">
+          <p class="eyebrow">Search & Archive</p>
+          <h2>多维标签与本地搜索</h2>
+          <p>先用本地 JSON 做全局搜索，内容增多后可以平滑迁移到 Algolia。</p>
+        </div>
+        <div class="search-bar">
+          <input id="searchInput" type="search" placeholder="搜索：数据结构、MySQL、高数、复杂度..." autocomplete="off">
+        </div>
+        <div class="tag-row" id="tagFilters" aria-label="标签筛选"></div>
+        <div class="post-grid" id="postGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow">Portfolio</p>
+          <h2>GitHub 项目展示</h2>
+          <p>自动读取 wzy526968 的公开仓库，展示 Star、主语言、语言占比与项目描述。</p>
+        </div>
+        <div class="project-grid" id="projectGrid" aria-live="polite">
+          <p class="muted">正在读取 GitHub 项目...</p>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">Identity</p>
+          <h2>关于我</h2>
+          <p>
+            我是 WanZiyu，关注软件工程基础、后端系统、算法训练与数学学习。这个博客的目标是把学习过程沉淀成可检索、可复用、可展示的长期资产。
+          </p>
+        </div>
+        <div class="skill-board">
+          <div>
+            <h3>技术栈</h3>
+            <p>JavaScript, Node.js, MySQL, 数据结构, 算法分析, Web 工程化。</p>
+          </div>
+          <div>
+            <h3>写作方向</h3>
+            <p>项目复盘、源码阅读、LeetCode/ACM 题解、高等数学与线性代数笔记。</p>
+          </div>
+          <div>
+            <h3>职业追求</h3>
+            <p>写可靠的代码，做清晰的抽象，用工程化方法持续积累知识与作品。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section comments" id="comments">
+        <div class="section-heading">
+          <p class="eyebrow">Community</p>
+          <h2>评论区</h2>
+          <p>这里使用 fetch API 与 Express 后端异步联动，数据保存到 MySQL 的 comments 表。</p>
+        </div>
+
+        <form class="comment-form" id="commentForm">
+          <label>
+            <span>昵称</span>
+            <input name="username" type="text" maxlength="64" required placeholder="例如：WanZiyu">
+          </label>
+          <label>
+            <span>评论</span>
+            <textarea name="content" rows="4" maxlength="1000" required placeholder="写下你的想法..."></textarea>
+          </label>
+          <button class="button primary" type="submit">提交评论</button>
+          <p class="form-status" id="commentStatus" role="status"></p>
+        </form>
+
+        <div class="comment-list" id="commentList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 WanZiyu. Built for speed, clarity, and long-term learning.</p>
+      <a href="https://github.com/wzy526968" target="_blank" rel="noreferrer">github.com/wzy526968</a>
+    </footer>
+  </body>
+</html>
